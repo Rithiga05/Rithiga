@@ -1,0 +1,88 @@
+import React, { useState } from 'react';
+
+const FeedbackForm = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    rating: '',
+    comments: ''
+  });
+
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    // Basic form validation
+    if (!formData.email || !formData.rating || !formData.comments) {
+      alert('Please fill all required fields.');
+      return;
+    }
+
+    console.log('Feedback submitted:', formData); // For MVP purpose
+
+    // Clear form and show success message
+    setSubmitted(true);
+    setFormData({ name: '', email: '', rating: '', comments: '' });
+  };
+
+  return (
+    <div style={styles.container}>
+      <h2>Feedback Form</h2>
+
+      {submitted && <p style={styles.success}>Thank you for your feedback!</p>}
+
+      <form onSubmit={handleSubmit} style={styles.form}>
+        <label>
+          Name (optional):
+          <input type="text" name="name" value={formData.name} onChange={handleChange} />
+        </label>
+
+        <label>
+          Email*:
+          <input type="email" name="email" value={formData.email} onChange={handleChange} required />
+        </label>
+
+        <label>
+          Rating (1-5)*:
+          <select name="rating" value={formData.rating} onChange={handleChange} required>
+            <option value="">Select</option>
+            {[1, 2, 3, 4, 5].map(r => <option key={r} value={r}>{r}</option>)}
+          </select>
+        </label>
+
+        <label>
+          Comments*:
+          <textarea name="comments" value={formData.comments} onChange={handleChange} required />
+        </label>
+
+        <button type="submit">Submit Feedback</button>
+      </form>
+    </div>
+  );
+};
+
+const styles = {
+  container: {
+    maxWidth: '400px',
+    margin: '20px auto',
+    padding: '20px',
+    border: '1px solid #ddd',
+    borderRadius: '8px',
+    backgroundColor: '#f9f9f9'
+  },
+  form: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '12px'
+  },
+  success: {
+    color: 'green',
+    marginBottom: '10px'
+  }
+};
